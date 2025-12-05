@@ -1,24 +1,21 @@
 "use client";
 
-import { useDropzone } from "react-dropzone";
-
 export default function UploadBox({ onSelect }) {
-  const onDrop = (accepted) => {
-    if (accepted.length > 0) onSelect(accepted[0]);
-  };
-
-  const { getRootProps, getInputProps } = useDropzone({
-    onDrop,
-    accept: { "image/*": [] },
-  });
-
   return (
-    <div
-      {...getRootProps()}
-      className="cursor-pointer rounded-xl border-2 border-dashed bg-white p-6 text-center"
-    >
-      <input {...getInputProps()} />
-      <p className="text-gray-600">Drag & Drop or Click to Upload Image</p>
+    <div className="flex flex-col items-center gap-4 p-6 bg-[#111] rounded-xl border border-gray-700">
+      <h2 className="text-xl font-semibold text-white">Upload an Image</h2>
+
+      <input
+        type="file"
+        accept="image/*"
+        className="text-white"
+        onChange={(e) => {
+          const file = e.target.files?.[0];
+          if (file) onSelect(file);
+        }}
+      />
+
+      <p className="text-gray-400 text-sm">JPG, PNG, WEBP supported</p>
     </div>
   );
 }
