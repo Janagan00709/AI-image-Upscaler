@@ -20,7 +20,6 @@ export default function Home() {
     setLoading(true);
     setResult("");
 
-    // Get natural image size
     const img = new window.Image();
     img.src = preview;
 
@@ -75,11 +74,9 @@ export default function Home() {
     <main className="min-h-screen flex flex-col items-center p-6 bg-linear-to-br from-black via-slate-900 to-black">
       <div className="w-full max-w-4xl">
 
-        {/* Card */}
         <div className="p-6 bg-slate-900/60 backdrop-blur-sm rounded-2xl border border-slate-700 shadow-2xl">
           <h1 className="text-2xl font-bold mb-4 text-white">AI Image Upscaler</h1>
 
-          {/* Upload */}
           {!file && (
             <UploadBox
               onSelect={(f: File) => {
@@ -90,11 +87,11 @@ export default function Home() {
             />
           )}
 
-          {/* Preview + Controls */}
+
           {file && (
             <div className="mt-4">
 
-              {/* Disable Next.js <img> warning */}
+              
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={preview}
@@ -125,7 +122,6 @@ export default function Home() {
             </div>
           )}
 
-          {/* Comparison */}
           {result && (
             <div className="mt-6">
               <h2 className="text-lg font-semibold mb-2 text-white">
@@ -159,7 +155,7 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Footer */}
+
       <footer className="mt-auto py-6 text-center text-sm text-gray-400">
         Developed by <span className="font-semibold text-white">Janagan</span>
       </footer>

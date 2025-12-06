@@ -4,12 +4,12 @@ import React, { useRef, useState } from "react";
 
 type UploadBoxProps = {
   onSelect: (file: File) => void;
-  maxFileSizeBytes?: number; // optional: validate file size
+  maxFileSizeBytes?: number; 
 };
 
 export default function UploadBox({
   onSelect,
-  maxFileSizeBytes = 30 * 1024 * 1024, // default 30 MB
+  maxFileSizeBytes = 30 * 1024 * 1024, //  30 MB
 }: UploadBoxProps) {
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [hover, setHover] = useState(false);
@@ -88,7 +88,6 @@ export default function UploadBox({
           </div>
         </div>
 
-        {/* Hidden file input */}
         <input
           ref={inputRef}
           type="file"
@@ -96,13 +95,12 @@ export default function UploadBox({
           className="hidden"
           onChange={(e) => {
             handleFiles(e.target.files);
-            // clear the input so user can re-select same file if needed
             if (e.target) e.target.value = "";
           }}
         />
       </div>
 
-      {/* Filename / error */}
+
       <div className="mt-3 flex items-center justify-between">
         <div>
           {filename ? (
