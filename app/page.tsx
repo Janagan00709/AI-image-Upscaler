@@ -7,7 +7,7 @@ import CompareSlider from "@/components/CompareSlider";
 export default function Home() {
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string>("");
-  const [result, setResult] = useState<string>(""); // after upscaling
+  const [result, setResult] = useState<string>(""); 
   const [loading, setLoading] = useState<boolean>(false);
   const [scale, setScale] = useState<number>(2);
 
@@ -18,18 +18,19 @@ export default function Home() {
     }
 
     setLoading(true);
-    setResult(""); // reset previous result (so UI updates)
+    setResult("");
 
-    // compute target width/height from original image
-    const img = new Image();
+    // Get natural image size
+    const img = new window.Image();
     img.src = preview;
+
     img.onload = async () => {
       const targetW = Math.round(img.naturalWidth * scale);
       const targetH = Math.round(img.naturalHeight * scale);
 
       if (targetW > 4096 || targetH > 4096) {
         alert(
-          `Requested size ${targetW}×${targetH} exceeds ClipDrop limit (4096). Please choose a smaller scale.`
+          `Requested size ${targetW}×${targetH} exceeds ClipDrop 4096px limit.`
         );
         setLoading(false);
         return;
@@ -37,10 +38,6 @@ export default function Home() {
 
       const formData = new FormData();
       formData.append("image_file", file);
-      // ClipDrop expects target_width/target_height names at backend route,
-      // but our /api/upscale route expects target_width/target_height or width/height
-      // Make sure your API route reads the same names. Here we send the names that
-      // backend expects (this example uses target_width/target_height).
       formData.append("target_width", String(targetW));
       formData.append("target_height", String(targetH));
 
@@ -51,37 +48,36 @@ export default function Home() {
         });
 
         if (!res.ok) {
-          const text = await res.text();
-          console.error("Upscale failed:", text);
-          alert("Upscale failed — check console for details.");
+          console.error(await res.text());
+          alert("Upscale failed — check console.");
           setLoading(false);
           return;
         }
 
         const blob = await res.blob();
         const url = URL.createObjectURL(blob);
-        console.log("Upscaled URL:", url);
         setResult(url);
       } catch (err) {
         console.error("Upscale error:", err);
-        alert("Upscale error — check console.");
+        alert("Upscale error — check console");
       } finally {
         setLoading(false);
       }
     };
 
     img.onerror = () => {
-      alert("Failed to read image dimensions");
+      alert("Could not read image dimensions.");
       setLoading(false);
     };
   };
 
   return (
-    <main className="min-h-screen flex items-center justify-center p-6 bg-gradient-to-br from-black via-slate-900 to-black">
+    <main className="min-h-screen flex flex-col items-center p-6 bg-linear-to-br from-black via-slate-900 to-black">
       <div className="w-full max-w-4xl">
+
         {/* Card */}
         <div className="p-6 bg-slate-900/60 backdrop-blur-sm rounded-2xl border border-slate-700 shadow-2xl">
-          <h1 className="text-2xl font-bold mb-4">AI Image Upscaler</h1>
+          <h1 className="text-2xl font-bold mb-4 text-white">AI Image Upscaler</h1>
 
           {/* Upload */}
           {!file && (
@@ -94,17 +90,21 @@ export default function Home() {
             />
           )}
 
-          {/* Preview + controls */}
+          {/* Preview + Controls */}
           {file && (
             <div className="mt-4">
+
+              {/* Disable Next.js <img> warning */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={preview}
                 alt="preview"
                 className="w-full rounded-xl border border-slate-700"
               />
 
-              <div className="mt-4 flex items-center gap-3">
+              <div className="mt-4 flex items-center gap-3 text-white">
                 <label className="text-sm">Scale</label>
+
                 <select
                   className="rounded border bg-slate-800 p-2"
                   value={scale}
@@ -125,12 +125,13 @@ export default function Home() {
             </div>
           )}
 
-          {/* Comparison: only show if we have a valid result URL */}
+          {/* Comparison */}
           {result && (
             <div className="mt-6">
-              <h2 className="text-lg font-semibold mb-2">Before / After</h2>
+              <h2 className="text-lg font-semibold mb-2 text-white">
+                Before / After
+              </h2>
 
-              {/* CompareSlider expects string URLs for before and after */}
               <CompareSlider before={preview} after={result} />
 
               <div className="mt-4 flex gap-3">
@@ -144,7 +145,6 @@ export default function Home() {
 
                 <button
                   onClick={() => {
-                    // reset to allow new upload
                     setFile(null);
                     setPreview("");
                     setResult("");
@@ -158,6 +158,11 @@ export default function Home() {
           )}
         </div>
       </div>
+
+      {/* Footer */}
+      <footer className="mt-auto py-6 text-center text-sm text-gray-400">
+        Developed by <span className="font-semibold text-white">Janagan</span>
+      </footer>
     </main>
   );
 }
